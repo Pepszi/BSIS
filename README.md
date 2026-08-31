@@ -1,43 +1,47 @@
-# Astro Starter Kit: Minimal
+# BSIS Website
+
+Marketing site for [BSIS Zrt.](https://bsis.hu) — an IT services company. Built as a static, server-first Astro site with minimal client-side JavaScript.
+
+## Tech Stack
+
+
+| Layer     | Technology                                                   |
+| --------- | ------------------------------------------------------------ |
+| Framework | [Astro](https://astro.build) 7                               |
+| Language  | TypeScript                                                   |
+| Styling   | [Tailwind CSS](https://tailwindcss.com) v4                   |
+| Runtime   | Node.js ≥ 22.12                                              |
+| Assets    | [Cloudflare R2](https://developers.cloudflare.com/r2/) CDN   |
+| Hosting   | [Cloudflare Pages](https://developers.cloudflare.com/pages/) |
+
+
+## Getting Started
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # output → ./dist/
+npm run preview  # preview production build locally
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project Structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/   # Reusable Astro components
+├── layouts/      # Page layouts
+├── pages/        # File-based routes
+├── scripts/      # Client-side JS (modular, per feature)
+├── lib/          # Shared utilities (e.g. asset URLs)
+└── data/         # Static content
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Image assets are served from R2. Use `asset()` from `src/lib/assets.ts` — do not hardcode CDN URLs in components.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Deployment
 
-Any static assets, like images, can be placed in the `public/` directory.
+The site is deployed to **Cloudflare Pages**. Connect the repo in the Cloudflare dashboard and use:
 
-## 🧞 Commands
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
