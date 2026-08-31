@@ -12,6 +12,7 @@ Marketing site for [BSIS Zrt.](https://bsis.hu) — an IT services company. Buil
 | Styling   | [Tailwind CSS](https://tailwindcss.com) v4                   |
 | Runtime   | Node.js ≥ 22.12                                              |
 | Assets    | [Cloudflare R2](https://developers.cloudflare.com/r2/) CDN   |
+| Forms     | [Formspark](https://formspark.io) + [Botpoison](https://botpoison.io) spam protection |
 | Hosting   | [Cloudflare Pages](https://developers.cloudflare.com/pages/) |
 
 
@@ -37,6 +38,15 @@ src/
 ```
 
 Image assets are served from R2. Use `asset()` from `src/lib/assets.ts` — do not hardcode CDN URLs in components.
+
+## Contact Form
+
+The homepage contact form submits to **Formspark** via client-side fetch. Spam protection is handled by **Botpoison** before each submission.
+
+- Form markup: `src/components/Contact.astro`
+- Submit logic: `src/scripts/contact-form.ts`
+
+To point at a different Formspark endpoint, update the form `action` URL in `Contact.astro`. Botpoison keys live in `contact-form.ts`.
 
 ## Deployment
 
