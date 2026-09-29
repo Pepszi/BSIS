@@ -6,8 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://pepszi.github.io',
-  base: '/BSIS',
+  // Update after first Cloudflare deploy if you use a custom domain.
+  site: 'https://bsis.workers.dev',
   vite: {
     plugins: [tailwindcss()]
   }

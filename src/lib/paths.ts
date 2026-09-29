@@ -1,4 +1,4 @@
-// Prefixes internal paths with Astro's base URL for GitHub Pages deployment.
+// Prefixes internal paths with Astro's base URL (root on Cloudflare).
 
 export function withBase(path: string): string {
 	if (!path.startsWith('/') || path.startsWith('//')) return path;
