@@ -34,9 +34,12 @@ const linkClass =
 		>
 			<p>Minden jog fenntartva: BSIS Zrt. | {currentYear}</p>
 
-			<div class="flex flex-col items-center gap-4 md:flex-row md:gap-8">
+			<div class="flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:justify-end md:gap-x-8 md:gap-y-2">
 				<a href={withBase('/minoseg-es-informaciobiztonsag')} class={linkClass}>
 					Minőség- és információbiztonsági politika
+				</a>
+				<a href={withBase('/adatkezelesi-tajekoztato')} class={linkClass}>
+					Adatkezelési tájékoztató
 				</a>
 				<p>
 					Made by{' '}
